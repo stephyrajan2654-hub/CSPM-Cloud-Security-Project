@@ -6,3 +6,4 @@ venv/
 .venv/
 *.pem
 *.key
+*accessKeys*.csv
