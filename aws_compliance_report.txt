@@ -1,0 +1,42 @@
+=====================================================
+             AWS COMPLIANCE & SECURITY REPORT        
+=====================================================
+
+[ S3 BUCKET COMPLIANCE ]
+
+Bucket: stephy-cspm-test-bucket
+  [✅ SAFE] Public Access is Blocked. (CIS Benchmark 2.1.5, PCI-DSS)
+  [✅ SAFE] Default Server-Side Encryption is ENABLED. (CIS Benchmark 2.1.1, HIPAA, GDPR)
+  [⚠️ WARNING] Object Versioning is DISABLED (NIST CSF, Ransomware risk).
+
+[ EC2 SECURITY GROUPS COMPLIANCE ]
+  [✅ SAFE] No overly permissive rules (0.0.0.0/0) found in Security Groups. (CIS 4.1/4.2)
+
+
+🛡️ FUTURE AWS SECURITY PROTECTION GUIDE
+
+1. IDENTITY & ACCESS MANAGEMENT (IAM)
+   • Enable MFA (Multi-Factor Authentication) for the Root user and all IAM users.
+   • Use IAM Roles for EC2 instances and applications instead of hardcoding Access Keys.
+   • Follow the Principle of Least Privilege (PoLP): Grant only the permissions required.
+   • Rotate access keys regularly (every 90 days).
+
+2. AMAZON S3 SECURITY
+   • Enable "Block Public Access" at the account level if public buckets are not needed.
+   • Turn on S3 Versioning to protect against accidental overwrites and ransomware.
+   • Enable Server-Side Encryption (SSE-S3 or SSE-KMS) by default for all buckets.
+   • Use Bucket Policies to restrict access to specific IP addresses or VPC endpoints.
+
+3. NETWORK SECURITY (VPC & EC2)
+   • Never use 0.0.0.0/0 for SSH (Port 22) or RDP (Port 3389) in Security Groups.
+   • Use AWS Systems Manager (SSM) Session Manager instead of opening SSH ports.
+   • Place databases in Private Subnets with no direct internet route.
+
+4. MONITORING & THREAT DETECTION
+   • Enable AWS CloudTrail in all regions to log all API activities.
+   • Enable Amazon GuardDuty for intelligent threat detection.
+   • Set up AWS Security Hub and AWS Config to monitor compliance continuously.
+   • Set up billing alerts to notify you of unexpected resource usage.
+
+Remember: Cloud security is a shared responsibility. AWS secures the physical infrastructure, but YOU are responsible for securing the data and configurations inside AWS.
+
